@@ -3,7 +3,7 @@
 - GitHub Flow 전략을 기반으로 dev 브랜치를 추가하여 사용한다.
 - branch명은 아래의 컨벤션대로 진행한다.
     
-    **`main` `dev` `feature-{#issue번호}`**
+    **`main` `dev` `{type}/#{issue번호}`**
     
 
 ```mermaid
@@ -11,11 +11,11 @@ gitGraph
     commit
     branch dev
     checkout dev
-    branch "feature-#1"
+    branch "feature/#1"
     commit
     commit
     checkout dev
-    merge "feature-#1"
+    merge "feature/#1"
     checkout main
     checkout main
     merge dev
