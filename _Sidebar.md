@@ -11,3 +11,4 @@
 ## 개발 위키
 
 - [[[💡 FEAT] sdk.logbat.info 도메인을 추가한다 #27]]
+- [[[💡 FEAT] api.logbat.info/logs CORS 허용 #40]]
