@@ -8,6 +8,11 @@
 - [[ 🗂️ Convention ]]
 - [[ ⚙️ Git Branch Strategy ]]
 
+## 구성
+
+- [[ ℹ️ 기능 명세서 ]]
+- [[ 🏭 Infrastructures ]]
+
 ## 개발 위키
 
 - [[[💡 FEAT] sdk.logbat.info 도메인을 추가한다 #27]]
