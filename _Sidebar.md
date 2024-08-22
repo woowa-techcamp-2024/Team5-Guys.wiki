@@ -1,4 +1,4 @@
-# [ 🦇 Log Bat](https://github.com/woowa-techcamp-2024/Team5-Guys/wiki)
+# [🦇 Log Bat](https://github.com/woowa-techcamp-2024/Team5-Guys/wiki)
 
 - [[ 📚 기획서 ]]
 
@@ -22,6 +22,6 @@
 
 ## 🐞 Bug Report
 
-- [[ JSP는 .jar를 싫어해 ]]
-- [[ 왜 헤더 키는 언더바를 싫어할까 ]]
-- [[ 그라파나가 우리를 배신한 날 ]]
+- [[ ✅ 왜 헤더 키는 언더바를 싫어할까 ]]
+- [[ ✅ 그라파나가 우리를 배신한 날 ]]
+- [[ ✅ JSP는 .jar를 싫어해 ]]
