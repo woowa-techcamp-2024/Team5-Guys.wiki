@@ -11,6 +11,7 @@
 ## ⚙️ 구성
 
 - [[ ℹ️ 기능 명세서 ]]
+- [[ ✒️ API End Point ]]
 - [[ 🎫 Entity-Relationship Diagram ]]
 - [[ 🏭 Infra Structures ]]
 
@@ -20,3 +21,7 @@
 - [[[💡 FEAT] api.logbat.info/logs CORS 허용 #40]]
 
 ## 🐞 Bug Report
+
+- [[ 왜 헤더 키는 언더바를 싫어할까 ]]
+- [[ 그라파나가 우리를 배신한 날 ]]
+- [[ JSP는 .jar를 싫어해 ]]
