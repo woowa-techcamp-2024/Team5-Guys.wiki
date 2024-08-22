@@ -1,6 +1,4 @@
-## 🏭 Infrastructures
-
-### 모식도
+## 모식도
 
 
 
