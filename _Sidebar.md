@@ -12,7 +12,7 @@
 
 - [[ ℹ️ 기능 명세서 ]]
 - [[ 🎫 Entity-Relationship Diagram ]]
-- [[ 🏭 Infrastructures ]]
+- [[ 🏭 Infra Structures ]]
 
 ## 개발 위키
 
