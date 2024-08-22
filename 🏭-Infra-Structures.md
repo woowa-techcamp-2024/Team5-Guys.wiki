@@ -1,7 +1,7 @@
 ## Architectures
 
 ### Develop
-![Develop Architecture](https://github.com/user-attachments/assets/83ef55e4-103a-4c97-8736-2a47ff12f6f5)
+![Develop Architecture](https://github.com/user-attachments/assets/29608400-58c3-4d66-9ddc-c759ef9006f5)
 
 ### Service
 
