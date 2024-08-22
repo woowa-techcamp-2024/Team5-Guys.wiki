@@ -7,7 +7,7 @@
 #### HTTP Request
 
 ```http
-GET /v1/projects/{projectId}/apps
+GET /v1/projects/100/apps
 ```
 
 #### Path Parameters
@@ -24,12 +24,20 @@ GET /v1/projects/{projectId}/apps
   "message": "Success",
   "data": [
     {
-      "id": Long,
-      "projectId": Long,
-      "name": string,
-      "appType": string,
-      "token": string,
-      "createdAt": string
+      "id": 1,
+      "projectId": 100,
+      "name": "My Web App",
+      "appType": "WEB",
+      "token": "abc123def456",
+      "createdAt": "2023-08-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "projectId": 100,
+      "name": "My Mobile App",
+      "appType": "MOBILE",
+      "token": "ghi789jkl012",
+      "createdAt": "2023-08-16T14:45:00Z"
     }
   ]
 }
@@ -40,7 +48,7 @@ GET /v1/projects/{projectId}/apps
 #### HTTP Request
 
 ```http
-GET /v1/projects/{projectId}/apps/{appId}
+GET /v1/projects/100/apps/1
 ```
 
 #### Path Parameters
@@ -57,12 +65,12 @@ GET /v1/projects/{projectId}/apps/{appId}
   "statusCode": 200,
   "message": "Success",
   "data": {
-    "id": Long,
-    "projectId": Long,
-    "name": string,
-    "appType": string,
-    "token": string,
-    "createdAt": string
+    "id": 1,
+    "projectId": 100,
+    "name": "My Web App",
+    "appType": "WEB",
+    "token": "abc123def456",
+    "createdAt": "2023-08-15T10:30:00Z"
   }
 }
 ```
@@ -72,7 +80,7 @@ GET /v1/projects/{projectId}/apps/{appId}
 #### HTTP Request
 
 ```http
-POST /v1/projects/{projectId}/apps
+POST /v1/projects/100/apps
 ```
 
 #### Path Parameters
@@ -85,8 +93,8 @@ POST /v1/projects/{projectId}/apps
 
 ```json
 {
-  "name": string,
-  "appType": string
+  "name": "New Test App",
+  "appType": "SERVER"
 }
 ```
 
@@ -97,12 +105,12 @@ POST /v1/projects/{projectId}/apps
   "statusCode": 200,
   "message": "Success",
   "data": {
-    "id": Long,
-    "projectId": Long,
-    "name": string,
-    "appType": string,
-    "token": string,
-    "createdAt": string
+    "id": 3,
+    "projectId": 100,
+    "name": "New Test App",
+    "appType": "SERVER",
+    "token": "mno345pqr678",
+    "createdAt": "2023-08-22T09:00:00Z"
   }
 }
 ```
@@ -112,7 +120,7 @@ POST /v1/projects/{projectId}/apps
 #### HTTP Request
 
 ```http
-DELETE /v1/projects/{projectId}/apps/{appId}
+DELETE /v1/projects/100/apps/3
 ```
 
 #### Path Parameters
@@ -128,7 +136,7 @@ DELETE /v1/projects/{projectId}/apps/{appId}
 {
   "statusCode": 200,
   "message": "Success",
-  "data": Long
+  "data": 3
 }
 ```
 
@@ -139,7 +147,7 @@ DELETE /v1/projects/{projectId}/apps/{appId}
 #### HTTP Request
 
 ```http
-GET /v1/projects/{projectId}
+GET /v1/projects/100
 ```
 
 #### Path Parameters
@@ -155,10 +163,10 @@ GET /v1/projects/{projectId}
   "statusCode": 200,
   "message": "Success",
   "data": {
-    "id": Long,
-    "name": string,
-    "createdAt": string,
-    "updatedAt": string
+    "id": 100,
+    "name": "My First Project",
+    "createdAt": "2023-08-10T08:00:00Z",
+    "updatedAt": "2023-08-22T11:30:00Z"
   }
 }
 ```
@@ -175,7 +183,7 @@ POST /v1/projects
 
 ```json
 {
-  "name": string
+  "name": "New Project"
 }
 ```
 
@@ -186,10 +194,10 @@ POST /v1/projects
   "statusCode": 201,
   "message": "Success",
   "data": {
-    "id": Long,
-    "name": string,
-    "createdAt": string,
-    "updatedAt": string
+    "id": 101,
+    "name": "New Project",
+    "createdAt": "2023-08-22T15:00:00Z",
+    "updatedAt": "2023-08-22T15:00:00Z"
   }
 }
 ```
@@ -199,7 +207,7 @@ POST /v1/projects
 #### HTTP Request
 
 ```http
-PUT /v1/projects/{projectId}
+PUT /v1/projects/100
 ```
 
 #### Path Parameters
@@ -212,7 +220,7 @@ PUT /v1/projects/{projectId}
 
 ```json
 {
-  "name": string
+  "name": "Updated Project Name"
 }
 ```
 
@@ -223,10 +231,10 @@ PUT /v1/projects/{projectId}
   "statusCode": 200,
   "message": "Success",
   "data": {
-    "id": Long,
-    "name": string,
-    "createdAt": string,
-    "updatedAt": string
+    "id": 100,
+    "name": "Updated Project Name",
+    "createdAt": "2023-08-10T08:00:00Z",
+    "updatedAt": "2023-08-22T16:30:00Z"
   }
 }
 ```
@@ -236,7 +244,7 @@ PUT /v1/projects/{projectId}
 #### HTTP Request
 
 ```http
-DELETE /v1/projects/{projectId}
+DELETE /v1/projects/101
 ```
 
 #### Path Parameters
@@ -251,45 +259,52 @@ DELETE /v1/projects/{projectId}
 {
   "statusCode": 200,
   "message": "Success",
-  "data": Long
+  "data": 101
 }
 ```
----
 
-appKey
---
+## 로그 API
 
+### 로그 생성
 
-## Response
+#### HTTP Request
 
-### Success
+```http
+POST /logs
+```
 
-- Status: 201 OK
-- Body: None
+#### Headers
 
-### Error Responses
+```
+Content-Type: application/json
+app-key: abc123def456
+```
 
-- 400 Bad Request
-    - 애플리케이션 ID가 누락되었거나 양수가 아닌 경우
-    - 요청 본문의 필드가 유효하지 않은 경우 (예: 필수 필드 누락, 형식 불일치 등)
-
-### Example
+#### Request Body
 
 ```json
-POST /logs HTTP/1.1
-Content-Type: application/json
-app_id: 123
-
 {
   "logLevel": "INFO",
   "logData": "User logged in",
   "timestamp": "2023-06-13T14:30:00Z"
 }
-
 ```
 
-### Notes
+#### Response
 
-- `app_id`는 반드시 양수여야 합니다.
-- `logLevel`과 `logData`는 비어있지 않아야 합니다.
-- `timestamp`는 반드시 유효한 날짜/시간 형식이어야 합니다.
+##### Success
+
+Status: 201 Created
+Body: None
+
+##### Error Responses
+
+400 Bad Request
+- 애플리케이션 키가 누락되었거나 유효하지 않은 경우
+- 요청 본문의 필드가 유효하지 않은 경우 (예: 필수 필드 누락, 형식 불일치 등)
+
+#### Notes
+
+- app-key는 유효한 애플리케이션 키여야 합니다.
+- logLevel과 logData는 비어있지 않아야 합니다.
+- timestamp는 반드시 유효한 날짜/시간 형식이어야 합니다.
