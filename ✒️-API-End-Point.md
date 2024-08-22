@@ -254,3 +254,44 @@ DELETE /v1/projects/{projectId}
   "data": Long
 }
 ```
+---
+
+appKey
+--
+
+
+## Response
+
+### Success
+
+- Status: 201 OK
+- Body: None
+
+### Error Responses
+
+- 400 Bad Request
+    - 애플리케이션 ID가 누락되었거나 양수가 아닌 경우
+    - 요청 본문의 필드가 유효하지 않은 경우 (예: 필수 필드 누락, 형식 불일치 등)
+
+### Example
+
+```
+http
+Copy
+POST /logs HTTP/1.1
+Content-Type: application/json
+app_id: 123
+
+{
+  "logLevel": "INFO",
+  "logData": "User logged in",
+  "timestamp": "2023-06-13T14:30:00Z"
+}
+
+```
+
+### Notes
+
+- `app_id`는 반드시 양수여야 합니다.
+- `logLevel`과 `logData`는 비어있지 않아야 합니다.
+- `timestamp`는 반드시 유효한 날짜/시간 형식이어야 합니다.
