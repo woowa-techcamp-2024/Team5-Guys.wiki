@@ -275,9 +275,7 @@ appKey
 
 ### Example
 
-```
-http
-Copy
+```json
 POST /logs HTTP/1.1
 Content-Type: application/json
 app_id: 123
