@@ -17,7 +17,7 @@
 
 ## 🔨 개발 위키
 
-- [[ 💡 How TO? 도메인 설정하기 ]]
+- [[ 💡 How To? 도메인 설정하기 ]]
 - [[[FEAT] api.logbat.info/logs CORS 허용 #40]]
 
 ## 🐞 Bug Report
