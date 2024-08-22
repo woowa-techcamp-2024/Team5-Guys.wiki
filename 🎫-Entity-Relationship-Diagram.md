@@ -4,7 +4,7 @@ erDiagram
     APPS ||--o{ LOGS : generates
     PROJECTS {
         bigint id PK
-        varchar(100) name
+        varchar(100) name UK
         bit deleted
         datetime created_at
         datetime updated_at
@@ -12,7 +12,7 @@ erDiagram
     APPS {
         bigint id PK
         bigint project_id FK
-        varchar(100) name UK
+        varchar(100) name
         binary(16) app_key
         enum app_type
         bit deleted
