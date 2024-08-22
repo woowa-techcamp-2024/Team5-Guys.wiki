@@ -1,15 +1,5 @@
 # REST API 문서
 
-## 공통 응답 구조
-
-```json
-{
-  "statusCode": int,
-  "message": string,
-  "data": T
-}
-```
-
 ## App API
 
 ### 프로젝트의 앱 목록 조회
