@@ -11,6 +11,7 @@
 ## 구성
 
 - [[ ℹ️ 기능 명세서 ]]
+- [[ 🎫 Database Entity ]]
 - [[ 🏭 Infrastructures ]]
 
 ## 개발 위키
