@@ -12,6 +12,7 @@ erDiagram
     APPS {
         bigint id PK
         bigint project_id FK
+        varchar(100) name
         binary(16) app_key
         enum app_type
         bit deleted
