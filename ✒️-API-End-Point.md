@@ -1,4 +1,126 @@
 # REST API 문서
+## Project API
+
+### 프로젝트 정보 조회
+
+#### HTTP Request
+
+```http
+GET /v1/projects/100
+```
+
+#### Path Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| projectId | Long | 프로젝트 ID |
+
+#### Response
+
+```json
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": {
+    "id": 100,
+    "name": "My First Project",
+    "createdAt": "2023-08-10T08:00:00Z",
+    "updatedAt": "2023-08-22T11:30:00Z"
+  }
+}
+```
+
+### 새 프로젝트 생성
+
+#### HTTP Request
+
+```http
+POST /v1/projects
+```
+
+#### Request Body
+
+```json
+{
+  "name": "New Project"
+}
+```
+
+#### Response
+
+```json
+{
+  "statusCode": 201,
+  "message": "Success",
+  "data": {
+    "id": 101,
+    "name": "New Project",
+    "createdAt": "2023-08-22T15:00:00Z",
+    "updatedAt": "2023-08-22T15:00:00Z"
+  }
+}
+```
+
+### 프로젝트 정보 수정
+
+#### HTTP Request
+
+```http
+PUT /v1/projects/100
+```
+
+#### Path Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| projectId | Long | 프로젝트 ID |
+
+#### Request Body
+
+```json
+{
+  "name": "Updated Project Name"
+}
+```
+
+#### Response
+
+```json
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": {
+    "id": 100,
+    "name": "Updated Project Name",
+    "createdAt": "2023-08-10T08:00:00Z",
+    "updatedAt": "2023-08-22T16:30:00Z"
+  }
+}
+```
+
+### 프로젝트 삭제
+
+#### HTTP Request
+
+```http
+DELETE /v1/projects/101
+```
+
+#### Path Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| projectId | Long | 프로젝트 ID |
+
+#### Response
+
+```json
+{
+  "statusCode": 200,
+  "message": "Success",
+  "data": 101
+}
+```
 
 ## App API
 
@@ -140,128 +262,7 @@ DELETE /v1/projects/100/apps/3
 }
 ```
 
-## Project API
 
-### 프로젝트 정보 조회
-
-#### HTTP Request
-
-```http
-GET /v1/projects/100
-```
-
-#### Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| projectId | Long | 프로젝트 ID |
-
-#### Response
-
-```json
-{
-  "statusCode": 200,
-  "message": "Success",
-  "data": {
-    "id": 100,
-    "name": "My First Project",
-    "createdAt": "2023-08-10T08:00:00Z",
-    "updatedAt": "2023-08-22T11:30:00Z"
-  }
-}
-```
-
-### 새 프로젝트 생성
-
-#### HTTP Request
-
-```http
-POST /v1/projects
-```
-
-#### Request Body
-
-```json
-{
-  "name": "New Project"
-}
-```
-
-#### Response
-
-```json
-{
-  "statusCode": 201,
-  "message": "Success",
-  "data": {
-    "id": 101,
-    "name": "New Project",
-    "createdAt": "2023-08-22T15:00:00Z",
-    "updatedAt": "2023-08-22T15:00:00Z"
-  }
-}
-```
-
-### 프로젝트 정보 수정
-
-#### HTTP Request
-
-```http
-PUT /v1/projects/100
-```
-
-#### Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| projectId | Long | 프로젝트 ID |
-
-#### Request Body
-
-```json
-{
-  "name": "Updated Project Name"
-}
-```
-
-#### Response
-
-```json
-{
-  "statusCode": 200,
-  "message": "Success",
-  "data": {
-    "id": 100,
-    "name": "Updated Project Name",
-    "createdAt": "2023-08-10T08:00:00Z",
-    "updatedAt": "2023-08-22T16:30:00Z"
-  }
-}
-```
-
-### 프로젝트 삭제
-
-#### HTTP Request
-
-```http
-DELETE /v1/projects/101
-```
-
-#### Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| projectId | Long | 프로젝트 ID |
-
-#### Response
-
-```json
-{
-  "statusCode": 200,
-  "message": "Success",
-  "data": 101
-}
-```
 
 ## 로그 API
 
