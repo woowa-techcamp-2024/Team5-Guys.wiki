@@ -21,11 +21,11 @@
 <details>
 <summary><h2>🔨 개발 위키</h2></summary>
 
+- [[ 💡 How To? Chat-GPT 리뷰어 도입하기 ]]
 - [[ 💡 How To? 도메인 설정하기 ]]
 - [[ 💡 How To? NGINX로 CORS 설정하기 ]]
 - [[ 💡 How To? JavaScript SDK 개발하기 ]]
 - [[ 💡 How To? Java SDK 개발하기 ]]
-- [[ 💡 How To? ]]
 - [[ ⚙️ Refactoring:  ]]
 - [[ ⚙️ Refactoring: 부하를 찾아서 뿌시기 ]] 
 
