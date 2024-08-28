@@ -22,6 +22,9 @@
 
 - [[ 💡 How To? 도메인 설정하기 ]]
 - [[ 💡 How To? NGINX로 CORS 설정하기 ]]
+- [[ 💡 How To? ]]
+- [[ ⚙️ Refactoring:  ]]
+- [[ ⚙️ Refactoring: 부하를 찾아서 뿌시기 ]] 
 
 </details>
 
