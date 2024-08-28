@@ -15,18 +15,28 @@
 - [[ 🎫 Entity-Relationship Diagram ]]
 - [[ 🏭 Infra Structures ]]
 
-## 🔨 개발 위키
+
+<details>
+<summary><h2>🔨 개발 위키</h2></summary>
 
 - [[ 💡 How To? 도메인 설정하기 ]]
 - [[ 💡 How To? NGINX로 CORS 설정하기 ]]
 
-## 🐞 Bug Report
+</details>
+
+<details>
+<summary><h2>🐞 Bug Report</h2></summary>
 
 - [[ ✅ 왜 헤더 키는 언더바를 싫어할까 ]]
 - [[ ✅ 그라파나가 우리를 배신한 날 ]]
 - [[ ✅ JSP는 .jar를 싫어해 ]]
 - [[ ❌ 테스트 환경이 디도스라고? ]]
 
-## 🧪 Test Logs
+</details>
+
+<details>
+<summary><h2>🧪 Test Logs</h2></summary>
 
 - [[ 🧪 개선을 위한 테스트 ]]
+
+</details>
