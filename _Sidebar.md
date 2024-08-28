@@ -26,6 +26,9 @@
 - [[ 💡 How To? NGINX로 CORS 설정하기 ]]
 - [[ 💡 How To? JavaScript SDK 개발하기 ]]
 - [[ 💡 How To? Java SDK 개발하기 ]]
+- [[ 💡 How To? Terraform + nGrinder로 부하 테스트 진행하기 ]]
+- [[ 💡 How To? AWS Lambda로 부하 테스트 진행하기 ]]
+- [[ 💡 How To? Terraform + Locust로 부하 테스트 진행하기 ]]
 - [[ ⚙️ Refactoring:  ]]
 - [[ ⚙️ Refactoring: 부하를 찾아서 뿌시기 ]] 
 
