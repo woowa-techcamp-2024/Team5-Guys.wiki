@@ -53,8 +53,17 @@ System.out.println("Response: " + response.body());
 
 ## 🔍 실마리 찾기
 
-### 인증서 비교해보기
+### 연결되는 사이트 찾기
 
+`HttpClient`로 접근 가능한 사이트를 찾아보니 `https://google.com`, `https://www.woowahan.com`, `...` 사이트는 가능하다는 점을 알게 되었습니다.
+
+이에 위 사이트들의 인증서를 비교해보니 아래와 같았습니다.
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/90b9e4f7-6681-4b9d-9529-6f0282222e82">   <img width="400" alt="image" src="https://github.com/user-attachments/assets/629d8349-d58a-4e5e-ae1a-83415c652778">
+
+
+
+그래서 우리 인증서를 신뢰할 수 있는 기관 인증서를 사용한다면 해결할 수 있다! 라는 결론에 도달했습니다.
 
 ## ⛳️ 우리 힘으로 해결해보자!
 
@@ -72,7 +81,32 @@ Let's Encrypt에서 발행한 SSL 인증서 대신 CloudFlare 인증서를 사�
 
 ### SSL 우회 로직을 추가하자!
 
+`HttpClient`를 생성할때 우회 로직을 포함해서 생성하도록 했습니다.
 
+```java
+private HttpClient createHttpClient() {
+    try {
+        TrustManager[] trustAllCerts = new TrustManager[]{ new X509TrustManager() {
+            public X509Certificate[] getAcceptedIssuers() {
+                return null;
+            }
+
+            public void checkClientTrusted(X509Certificate[] certs, String authType) {
+            }
+
+            public void checkServerTrusted(X509Certificate[] certs, String authType) {
+            }
+        }
+    };
+    SSLContext sslContext = SSLContext.getInstance("TLS");
+    sslContext.init( (KeyManager[]) null, trustAllCerts, new SecureRandom());
+        return HttpClient.newBuilder().sslContext(sslContext).build();
+    } catch ( Exception e ) {
+        throw new RuntimeException("Failed to create HttpClient with disabled SSL verification", e);
+    }
+}
+
+```
 
 **결과는?** ⚠️ 성공! 하지만.. 보안 부분을 직접적으로 무시하고 처리한다는 것이 타당한가? 에 대한 회의를 진행하고 보류하기로 했습니다.
 
