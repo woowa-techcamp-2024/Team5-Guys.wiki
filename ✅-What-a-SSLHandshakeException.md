@@ -58,6 +58,28 @@ System.out.println("Response: " + response.body());
 
 ## ⛳️ 우리 힘으로 해결해보자!
 
+### 인증서 발행 주체를 변경해보자!
+
+방법을 열심히 강구하던 중 우아한형제들 페이지의 SSL 인증 기관에 CloudFlare가 있는 것을 확인하게 되었습니다.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/8212cea0-dee3-40ca-ab6f-f03470981ccd">
+
+Let's Encrypt에서 발행한 SSL 인증서 대신 CloudFlare 인증서를 사용하면 해결할 수 있지 않을까? 라는 아이디어에 인증서 발급 주체를 CloudFlare로 변경했습니다.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/48265020-2cb8-4534-8a66-4ad733912cf7">
+
+**결과는?** ❌ 실패! 동일한 HandShakeException이 발생했습니다.
+
+### SSL 우회 로직을 추가하자!
+
+
+
+**결과는?** ⚠️ 성공! 하지만.. 보안 부분을 직접적으로 무시하고 처리한다는 것이 타당한가? 에 대한 회의를 진행하고 보류하기로 했습니다.
+
+### 최종적으로는...
+
+- 회사 측에 해결 요청을 보냈습니다...
+
 ## 💡 결과는?
 
 - 며칠 후 인프라 팀에서 서비스 도메인에 대한 예외 등록을 완료했다는 전달을 받았습니다.
