@@ -41,6 +41,6 @@
 <details>
 <summary><h2>🧪 Test Logs</h2></summary>
 
-- [[ 🧪 개선을 위한 테스트 ]]
+- [[ 🧪 MVP1: 서버 최대 부하 찾기 ]
 
 </details>
