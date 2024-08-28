@@ -36,6 +36,8 @@
 - [[ ✅ 왜 헤더 키는 언더바를 싫어할까 ]]
 - [[ ✅ 그라파나가 우리를 배신한 날 ]]
 - [[ ✅ JSP는 .jar를 싫어해 ]]
+- [[ ✅ What a SSLHandshakeException ]]
+- [[ ✅ What a SSLHandshakeException ]]
 - [[ ❌ 테스트 환경이 디도스라고? ]]
 
 </details>
