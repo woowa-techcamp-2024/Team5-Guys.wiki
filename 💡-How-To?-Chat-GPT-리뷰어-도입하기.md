@@ -2,15 +2,13 @@
 
 # 선택하기
 
-[](https://github.com/marketplace?type=actions&category=code-review)
-
-위 github marketplace를 탐색하면 많은 AI 코드 리뷰어를 찾을 수 있다.
+[GitHub MarketPlace](https://github.com/marketplace?type=actions&category=code-review)를 탐색하면 많은 AI 코드 리뷰어를 찾을 수 있다.
 
 ---
 
 ## 1. ChatGPT CodeReviewer
 
-[[ChatGPT CodeReviewer - GitHub Marketplace](https://github.com/marketplace/actions/chatgpt-codereviewer)](https://github.com/marketplace/actions/chatgpt-codereviewer)
+[ChatGPT CodeReviewer - GitHub Marketplace](https://github.com/marketplace/actions/chatgpt-codereviewer)
 
 설정이 간편하고, 한국어도 지원해준다.
 
@@ -136,7 +134,7 @@ https://github.com/woowa-techcamp-2024/Team5-Guys/pull/35
 
 ## 2. Code Review GPT
 
-[[Code Review GPT - GitHub Marketplace](https://github.com/marketplace/actions/code-review-gpt)](https://github.com/marketplace/actions/code-review-gpt)
+[Code Review GPT - GitHub Marketplace](https://github.com/marketplace/actions/code-review-gpt
 
 기본적으로 Conventional Commit을 따르고 Star수를 보아 인기와 사용자가 꽤 있는것으로 보인다
 
@@ -196,12 +194,12 @@ The filenames and file contents to review are provided below as a list of JSON o
 > 도입
 > 
 
-https://github.com/woowa-techcamp-2024/Team5-Guys/pull/49
+- https://github.com/woowa-techcamp-2024/Team5-Guys/pull/49
 
 > 후기
 > 
 
-https://github.com/woowa-techcamp-2024/Team5-Guys/pull/100#issuecomment-2299320711
+- https://github.com/woowa-techcamp-2024/Team5-Guys/pull/100#issuecomment-2299320711
 
 파일에 대해 종합적인 리뷰를 한 점은 전에 비해 훨신 긍정적
 
