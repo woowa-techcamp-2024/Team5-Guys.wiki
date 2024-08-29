@@ -1,10 +1,8 @@
----
 
 # 선택하기
 
 [GitHub MarketPlace](https://github.com/marketplace?type=actions&category=code-review)를 탐색하면 많은 AI 코드 리뷰어를 찾을 수 있다.
 
----
 
 ## 1. ChatGPT CodeReviewer
 
@@ -130,7 +128,6 @@ https://github.com/woowa-techcamp-2024/Team5-Guys/pull/35
 - 변화간 단일 파일만 보고 리뷰하기 하기때문에 전체 PR의 정보를 모르고 말을 많이한다
 - Too Much Talk…
 
----
 
 ## 2. Code Review GPT
 
@@ -145,8 +142,6 @@ https://github.com/woowa-techcamp-2024/Team5-Guys/pull/35
 - MODEL
 - OPENAI_API_KEY
 - GITHUB_TOKEN
-
----
 
 Prompt
 
