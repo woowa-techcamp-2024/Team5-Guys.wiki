@@ -2,6 +2,7 @@
 
 - [[ 📚 기획서 ]]
 - [[ 🛜 API Docs ]]
+- [[ 🛠️ How To Install SDK ]]
 - [[ 🗺️ Road To ]] 
 
 ## 🧫 팀 문화
