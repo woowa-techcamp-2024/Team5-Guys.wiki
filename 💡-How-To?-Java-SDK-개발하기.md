@@ -26,7 +26,9 @@
 
 ### 외부 라이브러리를 배제해야할까? 포함해야할까?
 
-처음에는 가장 가볍게 jar를 구성하고자, 간단하게 필요한 부분만 직접 파싱하고자 했습니다.
+Java 내부에 Properteis는 읽을 수 있는 utility가 있었으나, yaml을 읽을 수 있는 유틸리티가 존재하지 않았습니다.
+
+따라서 처음에는 가장 가볍게 jar를 구성하고자, yaml은 간단하게 필요한 부분만 직접 파싱하고자 했습니다.
 ### Load YAML
 
 ```java
@@ -109,4 +111,34 @@
 }
 ```
 
+### 하지만,,
+직접 yaml을 파싱하다보니, 다양한 Client의 yml을 모두 커버하지 못하는 문제가 발생했고, 
+yaml을 파싱흐는 로직에 대해서는 라이브러리 'snakeyaml'을 도입하여 파싱했습니다.
+
+
+```java
+    /**
+    * Loads the configuration from a YAML file.
+    */
+    @Override
+    void load() {
+        try (InputStream inputStream = LogBatConfigLoader.class.getClassLoader()
+            .getResourceAsStream(filename)) {
+            if (inputStream == null) {
+                return;
+            }
+            Yaml yaml = new Yaml();
+            Map<String, Object> map = yaml.load(inputStream);
+            if (map != null && map.containsKey("logbat")) {
+                Object logBatConfig = map.get("logbat");
+                if (logBatConfig instanceof Map<?, ?>) {
+                    Map<String, String> logBatConfigMap = (Map<String, String>) logBatConfig;
+                    CONFIG_MAP.putAll(logBatConfigMap);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Could not load " + filename + ": " + e.getMessage());
+        }
+    }
+```
 
