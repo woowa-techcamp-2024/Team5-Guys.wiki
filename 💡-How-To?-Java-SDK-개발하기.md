@@ -1,12 +1,12 @@
-### Sentry를 참고하여 'Logbat' Logback Appender를 커스텀하여 만들어봤습니다.
+> [!NOTE]
+> Sentry를 참고하여 'Logbat' Logback Appender를 커스텀하여 만들어봤습니다.
 
-## 1. 왜 SentryAppender에서는 UnsynchronizedAppenderBase를 사용했을까?
+## 왜 SentryAppender에서는 UnsynchronizedAppenderBase를 사용했을까?
 
 ### AppenderBase
 
 - 기본적인 AppenderBase
-- doAppend메서드에 syncrhonized 블록으로 동기화처리가 돼있음
-    - 따라서 동기화 범위가 상대적으로 큼
+- doAppend메서드에 `synchronized` 블록으로 동기화됨 → 동기화 범위가 상대적으로 큼
 
 ### UnsynchronizedAppenderBase
 
@@ -14,19 +14,16 @@
     - 따라서 여러 메서드가 동시에 doAppend메서드를 구현할 수 있음
     - 커스텀한 동기화 조절이 가능함 → 동기화된 BlockingQueue를 사용한다면 UnsyncrhonizedAppenderBase를 상속해서 구현하면 됨
 
----
-
-## 2. 백엔드로 API를 보내줄 HttpClient는 뭘 쓰면 좋을까?
+## 백엔드로 API를 보내줄 HttpClient는 뭘 쓰면 좋을까?
 
 - 라이브러리로 배포할 계획인 점으로, 개발하려는 Java SDK에는 최대한 의존성을 포함하지 않고자 했습니다. 
 따라서 외부 Client를 이용하지 않고, Java 내장의 HttpClient를 이용했습니다.
 
----
-## 3. 설정 파일을 읽는 방법
+## 설정 파일을 읽는 방법
 
 ### 외부 라이브러리를 배제해야할까? 포함해야할까?
 
-Java 내부에 Properteis는 읽을 수 있는 utility가 있었으나, yaml을 읽을 수 있는 유틸리티가 존재하지 않았습니다.
+Java 내부에 Properteis는 읽을 수 있는 클래스가 있지만, yaml을 읽을 수 있는 유틸리티가 존재하지 않았습니다.
 
 따라서 처음에는 가장 가볍게 jar를 구성하고자, yaml은 간단하게 필요한 부분만 직접 파싱하고자 했습니다.
 ### Load YAML
@@ -113,7 +110,7 @@ Java 내부에 Properteis는 읽을 수 있는 utility가 있었으나, yaml을 
 
 ### 하지만,,
 직접 yaml을 파싱하다보니, 다양한 Client의 yml을 모두 커버하지 못하는 문제가 발생했고, 
-yaml을 파싱흐는 로직에 대해서는 라이브러리 'snakeyaml'을 도입하여 파싱했습니다.
+yaml을 파싱하는 로직에 대해서는 라이브러리 'SnakeYaml'을 도입하여 파싱했습니다.
 
 
 ```java
@@ -142,7 +139,6 @@ yaml을 파싱흐는 로직에 대해서는 라이브러리 'snakeyaml'을 도�
     }
 ```
 
-## 4.테스트 가능한 설계를 해보자
+## How To Use?
 
-익숙한 Spring Container환경에서 개발을 하던 중에, SDK를 설계하면서 아무 것도 없는 환경에서 어떻게 외부에서 의존성을 관리해야할까 고민했습니다.
 
