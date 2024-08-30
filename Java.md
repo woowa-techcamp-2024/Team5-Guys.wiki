@@ -3,7 +3,8 @@
 
 
 # 2. application.yml에 appKey를 추가합니다.
-![image](https://github.com/user-attachments/assets/2536dc15-99bf-4779-aff4-e4a1897a98ea)
+![image](https://github.com/user-attachments/assets/ac79be8b-f0eb-404c-a117-448e74ce2564)
+
 
 
 # 3. logback.xml에 LogbatAppender를 추가합니다.
