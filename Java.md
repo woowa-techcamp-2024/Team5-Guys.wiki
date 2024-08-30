@@ -1,6 +1,6 @@
-### 1. build.gradle에 의존성을 추가합니다.
-![image](https://github.com/user-attachments/assets/86e9773d-6be5-4e5f-8be8-6c6c28460e8d)
+1. build.gradle에 의존성을 추가합니다.
+<img width="736" alt="image" src="https://github.com/user-attachments/assets/78e5db98-df1d-499e-8270-2eec726d58db">
 ### 2. application.yml에 appKey를 추가합니다.
-![image](https://github.com/user-attachments/assets/ac79be8b-f0eb-404c-a117-448e74ce2564)
+<img width="694" alt="image" src="https://github.com/user-attachments/assets/510db2df-700c-4efd-b2f5-ad0685662a62">
 ### 3. logback.xml에 LogbatAppender를 추가합니다.
-![image](https://github.com/user-attachments/assets/c287b8fa-c435-4218-adaf-a843e3bae9b7)
+<img width="788" alt="image" src="https://github.com/user-attachments/assets/c8817d31-5195-4018-978d-2940be69c872">
