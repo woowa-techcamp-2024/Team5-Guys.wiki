@@ -142,3 +142,8 @@ yaml을 파싱하는 로직에 대해서는 라이브러리 'SnakeYaml'을 도�
 ## How To Use?
 
 
+
+## 관련 PR 링크
+
+- [Feat/#75 Logbat Java SDK 프로젝트 세팅 및 테스트](https://github.com/woowa-techcamp-2024/Team5-Guys/pull/78)
+- [Feat/#99 Logbat Java SDK 최소 기능 구현](https://github.com/woowa-techcamp-2024/Team5-Guys/pull/104)
