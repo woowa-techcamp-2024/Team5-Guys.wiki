@@ -3,6 +3,7 @@
 - [[ 📚 기획서 ]]
 - [[ 🛜 API Docs ]]
 - [[ 🛠️ How To Install SDK ]]
+- [[ 🎆 Poster ]]
 - [ 🗺️ Road To ](https://github.com/Logbat)
 
 ## 🧫 팀 문화
