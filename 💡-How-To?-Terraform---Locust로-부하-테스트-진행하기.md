@@ -62,3 +62,5 @@ terraform plan
 ```
 terraform apply
 ```
+---
+## Terraform + Locust로 부하 테스트 진행하기
