@@ -173,3 +173,54 @@ resource "aws_instance" "locust_master" {
   ami = "ami-046fdc13144b0da31"  # 직접 만든 AMI
   instance_type = "t3.small"
 ```
+
+
+### Locust EC2 인스턴스에서 사용할 Security Group 생성 코드
+
+```
+# Security Group for Locust Master and Workers
+resource "aws_security_group" "locust_sg" {
+  name        = "locust_cluster_sg"
+  description = "Security group for Locust master and workers"
+  vpc_id      = "vpc-3106975a"  # VPC ID
+
+  ingress {
+    description = "Allow HTTP Web UI"
+    from_port   = 8089
+    to_port     = 8089
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "Allow Locust Worker to Master communication"
+    from_port   = 5557
+    to_port     = 5558
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "Allow SSH"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "team5_locust_security_group"
+  }
+}
+```
+
+8089번 포트: Locust Web UI에 접근하기 위해 열려 있어야 함. 이 포트를 통해 테스트 결과를 실시간으로 모니터링할 수 있.
+
+5557-5558번 포트: Locust Worker와 Master 간의 통신을 위해 필요. 이 포트를 통해 워커가 마스터에게 테스트 데이터를 전송할 수 있음.
