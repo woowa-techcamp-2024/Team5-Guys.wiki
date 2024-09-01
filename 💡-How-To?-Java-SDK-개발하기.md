@@ -139,6 +139,20 @@ yaml을 파싱하는 로직에 대해서는 라이브러리 'SnakeYaml'을 도�
     }
 ```
 
+## 발생하는 로그를 Buffering하기
+
+
+
+
+## ScheduledExecutorService를 이용하여 주기적으로 전송하기
+
+
+
+
+## Graceful Shutdown 시 버퍼에 남은 로그를 전송하기
+
+
+
 ## How To Use?
 
 
