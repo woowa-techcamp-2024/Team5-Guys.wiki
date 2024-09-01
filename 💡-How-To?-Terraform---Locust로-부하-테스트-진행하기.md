@@ -1,0 +1,64 @@
+Terraform을 더 잘 쓰는 방법보다는, 테스트 환경 구축의 불편함을 해결하려는 수단으로 사용했습니다~
+
+## Terraform 개발 환경 세팅
+### 설치
+```
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
+```
+
+### 설치 확인
+
+```
+terraform version
+```
+
+### autocomplete 세팅
+```
+terraform -install-autocomplete
+```
+
+### 간단 예제
+main.tf
+```
+provider "aws" {
+  region = "ap-northeast-2"  # 리전을 ap-northeast-2로 설정
+}
+
+resource "aws_instance" "terrafor-example-miiiinju" {
+  ami                    = "ami-056a29f2eddc40520"  # 지정된 AMI ID
+  instance_type          = "t3.micro"  # 지정된 인스턴스 타입
+  key_name               = "team5_guys_pub"  # 지정된 키 페어 이름
+  subnet_id              = "subnet-ac32f2f3"  # default subnet
+  vpc_security_group_ids = ["sg-0946e533330930594"]  # 사용할 보안 그룹의 ID
+
+  tags = {
+    Name = "miiiinju-terraform"
+  }
+
+  root_block_device {
+    delete_on_termination = true  # 인스턴스 종료 시 EBS 볼륨 삭제
+  }
+
+  credit_specification {
+    cpu_credits = "standard"
+  }
+
+  enable_monitoring = false
+}
+```
+
+### 디렉터리 초기화
+```
+terraform init
+```
+
+### Terraform 실행 계획 확인
+```
+terraform plan
+```
+
+### 실행
+```
+terraform apply
+```
