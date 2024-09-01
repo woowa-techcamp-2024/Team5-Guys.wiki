@@ -174,6 +174,7 @@ resource "aws_instance" "locust_master" {
   instance_type = "t3.small"
 ```
 
+## Locust Master 생성하기
 
 ### Locust EC2 인스턴스에서 사용할 Security Group 생성 코드
 
@@ -309,3 +310,42 @@ su - ubuntu -c "nohup locust -f /home/ubuntu/locustfile.py --master --master-bin
 기본적으로 User Data 스크립트는 root 권한으로 실행되지만, Locust는 일반 사용자 권한으로 실행하는 것이 일반적이므로 su를 사용해 ubuntu 사용자로 전환했습니다.
 
 - nohup을 통해 해당 프로세스가 SIGHUP을 무시하도록 하여 쉘이 종료되더라도 systemd의 자식으로 실행될 수 있도록 만들었습니다.
+
+---
+## Locust Worker 생성하기
+다른 부분은 거의 동일하고, Worker에서는 Master가 준비될 때까지 기다리는 스크립트를 추가했습니다.
+```
+# Wait for Locust Master to be ready
+MASTER_IP="${aws_instance.locust_master.private_ip}"
+MAX_RETRIES=24
+RETRY_COUNT=0
+SLEEP_INTERVAL=5
+
+while ! nc -z $MASTER_IP 5557; do
+    RETRY_COUNT=$((RETRY_COUNT+1))
+    if [ $RETRY_COUNT -ge $MAX_RETRIES ]; then
+        echo "Failed to connect to Locust Master after $((RETRY_COUNT * SLEEP_INTERVAL)) seconds."
+        exit 1
+    fi
+    echo "Waiting for Locust Master to be ready... ($RETRY_COUNT/$MAX_RETRIES)"
+    sleep $SLEEP_INTERVAL
+done
+```
+
+
+### 실행 후 IP 출력
+```
+# Output the Public IP of the Locust Master
+output "locust_master_ip" {
+  value = aws_instance.locust_master.public_ip
+}
+
+# Output the Public IPs of the Locust Workers
+output "locust_worker_ips" {
+  value = [for instance in aws_instance.locust_worker : instance.public_ip]
+}
+```
+
+이후 terraform init, terraform apply를 진행하여 인스턴스를 시작한 이후
+
+master의 IP:8089를 통해 테스트를 실행할 수 있습니다.
