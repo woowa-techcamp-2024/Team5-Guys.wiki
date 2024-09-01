@@ -49,7 +49,7 @@
 <details>
 <summary><h2>🧪 Test Logs</h2></summary>
 
-- [[ 🧪 MVP1: 서버 최대 부하 찾기 ]]
+- [[ 🧪 MVP1: 서버 최적화 ]]
 - [[ 🧪 MVP2: 서버 최대 부하 찾기 ]]
 - [[ 🧪 MVP3: 서버 최대 부하 찾기 ]]
 
