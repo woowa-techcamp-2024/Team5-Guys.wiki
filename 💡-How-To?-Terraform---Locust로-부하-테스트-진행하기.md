@@ -221,6 +221,60 @@ resource "aws_security_group" "locust_sg" {
 }
 ```
 
-8089번 포트: Locust Web UI에 접근하기 위해 열려 있어야 함. 이 포트를 통해 테스트 결과를 실시간으로 모니터링할 수 있.
+8089번 포트: Locust Web UI에 접근하기 위해 열려 있어야 함. 이 포트를 통해 테스트 결과를 실시간으로 모니터링할 수 있음.
 
 5557-5558번 포트: Locust Worker와 Master 간의 통신을 위해 필요. 이 포트를 통해 워커가 마스터에게 테스트 데이터를 전송할 수 있음.
+
+
+### Security Group을 추가하여 EC2 생성하기
+```
+# Locust Master Instance
+resource "aws_instance" "locust_master" {
+  ami = "ami-046fdc13144b0da31"  # 직접 만든 AMI
+  instance_type = "t3.small"
+  key_name = "team5_guys_pub"
+  subnet_id = "subnet-ac32f2f3"
+  vpc_security_group_ids = [aws_security_group.locust_sg.id]
+
+
+  tags = {
+    Name = "team5_locust_master"
+  }
+
+```
+위와 같이 `vpc_security_group_ids`를 통해 위에서 만든 security group을 직접 참조할 수 있음
+
+
+### EC2 생성 후, Locust 실행 스크립트 추가하기
+```
+
+  user_data = <<-EOF
+              #!/bin/bash
+              exec > >(tee /var/log/user-data.log|logger -t user-data -s 2>/dev/console) 2>&1
+              echo "Starting Locust Master setup"
+
+              # Decode and create locustfile.py
+              echo "${local.locustfile_content}" | base64 --decode > /home/ubuntu/locustfile.py
+
+              # Ensure locustfile.py is owned by ubuntu user
+              chown ubuntu:ubuntu /home/ubuntu/locustfile.py
+              chmod 644 /home/ubuntu/locustfile.py
+
+              # Create log file for Locust master and ensure ownership
+              touch /home/ubuntu/locust_master.log
+              chown ubuntu:ubuntu /home/ubuntu/locust_master.log
+
+              # Install Locust if not already installed
+              if ! command -v locust &> /dev/null; then
+                  apt update
+                  apt install -y python3-pip
+                  pip3 install locust
+              fi
+
+              # Start Locust Master as ubuntu user
+              su - ubuntu -c "nohup locust -f /home/ubuntu/locustfile.py --master --master-bind-port=5557 --web-port=8089 > /home/ubuntu/locust_master.log 2>&1 &"
+              EOF
+}
+```
+User Data 스크립트는  인스턴스가 시작될 때 자동으로 실행되는 스크립트를 정의할 수 있는 스크립트입니다.
+
