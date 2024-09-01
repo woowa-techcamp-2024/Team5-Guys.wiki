@@ -68,6 +68,7 @@ terraform apply
 ## Locust란?
 
 분산 모드를 지원하는 Python 기반의 부하 테스트 오픈소스
+
 Python 시나리오를 통해 간단하게 테스트를 수행할 수 있음
 
 ### 시나리오 예시
@@ -90,6 +91,7 @@ class WebsiteUser(HttpUser):
 ```
 
 **UserBehavior** : 사용자가 수행할 작업을 정의
+
 **@task** : 작업의 우선순위를 지정할 수 있습니다. 위의 예시에서는, about 메서드가 index 메서드보다 두 배 더 자주 실행되도록 설정됨
 
 
