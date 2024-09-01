@@ -305,3 +305,7 @@ user_data가 root권한으로 실행되기 때문에 이를 사용자 권한으�
 ```
 su - ubuntu -c "nohup locust -f /home/ubuntu/locustfile.py --master --master-bind-port=5557 --web-port=8089 > /home/ubuntu/locust_master.log 2>&1 &"
 ```
+현재 사용자를 ubuntu 사용자로 전환한 후, 따옴표 안에 있는 명령을 실행하게 만들었습니다. 
+기본적으로 User Data 스크립트는 root 권한으로 실행되지만, Locust는 일반 사용자 권한으로 실행하는 것이 일반적이므로 su를 사용해 ubuntu 사용자로 전환했습니다.
+
+- nohup을 통해 해당 프로세스가 SIGHUP을 무시하도록 하여 쉘이 종료되더라도 systemd의 자식으로 실행될 수 있도록 만들었습니다.
