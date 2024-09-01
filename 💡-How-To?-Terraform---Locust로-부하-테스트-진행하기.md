@@ -278,3 +278,30 @@ resource "aws_instance" "locust_master" {
 ```
 User Data 스크립트는  인스턴스가 시작될 때 자동으로 실행되는 스크립트를 정의할 수 있는 스크립트입니다.
 
+
+```
+exec > >(tee /var/log/user-data.log|logger -t user-data -s 2>/dev/console) 2>&1)
+```
+User Data 스크립트의 출력을 /var/log/user-data.log에 기록하게 하는 스크립트
+
+
+```
+echo "${local.locustfile_content}" | base64 --decode > /home/ubuntu/locustfile.py
+```
+위는 locustfile 내용을 locustfile.py로 직접 쓰는 역할을 하는데, "가 사라지는 현상이 있어 base64로 인코딩 이후 decoding하여 저장하게 만들었습니다.
+
+
+```
+# Ensure locustfile.py is owned by ubuntu user
+chown ubuntu:ubuntu /home/ubuntu/locustfile.py
+chmod 644 /home/ubuntu/locustfile.py
+
+# Create log file for Locust master and ensure ownership
+touch /home/ubuntu/locust_master.log
+chown ubuntu:ubuntu /home/ubuntu/locust_master.log
+```
+user_data가 root권한으로 실행되기 때문에 이를 사용자 권한으로도 실행할 수 있게 하기위해 chown을 수행해줬습니다. 
+
+```
+su - ubuntu -c "nohup locust -f /home/ubuntu/locustfile.py --master --master-bind-port=5557 --web-port=8089 > /home/ubuntu/locust_master.log 2>&1 &"
+```
