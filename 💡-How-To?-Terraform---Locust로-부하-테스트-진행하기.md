@@ -64,3 +64,18 @@ terraform apply
 ```
 ---
 ## Terraform + Locust로 부하 테스트 진행하기
+
+### 커스텀 AMI 만들기
+- 항상 EC2를 켜둔 상태로 사용하는 것이 아닌, 필요할 때 잠깐 terraform으로 인스턴스를 켜서 부하 테스트를 수행한 이후, 종료하는 기능이 필요합니다.
+- 따라서 EC2를 매번 켜서 환경 설정을 수행하기에는 시간 부담이 크므로, 미리 세팅해서 커스텀 AMI를 만들어둔 뒤 이를 통해 EC2 인스턴스를 만들었습니다.
+
+### 기본 세팅 완료하기
+- EC2를 기본 ubuntu 이미지를 통해 직접 만든 후, Locust 구동에 필요한 python, locust 설치 등의 작업을 수행했습니다.
+
+### aws-cli로 ami만들기
+```
+aws ec2 create-image \
+    --instance-id {인스턴스-ID} \
+    --name "locust-ami" \
+    --no-reboot
+```
