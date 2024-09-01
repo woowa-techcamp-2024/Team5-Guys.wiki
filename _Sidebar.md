@@ -31,7 +31,6 @@
 - [[ 💡 How To? AWS Lambda로 부하 테스트 진행하기 ]]
 - [[ 💡 How To? Terraform + Locust로 부하 테스트 진행하기 ]]
 - [[ ⚙️ Refactoring: 로그 저장을 한번에 하자! ]]
-- [[ ⚙️ Refactoring: 부하를 찾아서 뿌시기 ]]
 - [[ 🚨 완벽하지 않은 샌드박스 테스트가 불러온 폭풍 ]]
 
 </details>
