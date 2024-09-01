@@ -65,6 +65,36 @@ terraform apply
 ---
 ## Terraform + Locust로 부하 테스트 진행하기
 
+## Locust란?
+
+분산 모드를 지원하는 Python 기반의 부하 테스트 오픈소스
+Python 시나리오를 통해 간단하게 테스트를 수행할 수 있음
+
+### 시나리오 예시
+```python
+from locust import HttpUser, TaskSet, task, between
+
+class UserBehavior(TaskSet):
+    
+    @task(1)
+    def index(self):
+        self.client.get("/")
+
+    @task(2)
+    def about(self):
+        self.client.get("/about")
+
+class WebsiteUser(HttpUser):
+    tasks = [UserBehavior]
+    wait_time = between(5, 15)
+```
+
+**UserBehavior** : 사용자가 수행할 작업을 정의
+**@task** : 작업의 우선순위를 지정할 수 있습니다. 위의 예시에서는, about 메서드가 index 메서드보다 두 배 더 자주 실행되도록 설정됨
+
+
+
+---
 ### 커스텀 AMI 만들어야하는 이유
 - 항상 EC2를 켜둔 상태로 사용하는 것이 아닌, 필요할 때 잠깐 terraform으로 인스턴스를 켜서 부하 테스트를 수행한 이후, 종료하는 기능이 필요합니다.
 - 따라서 EC2를 매번 켜서 환경 설정을 수행하기에는 시간 부담이 크므로, 미리 세팅해서 커스텀 AMI를 만들어둔 뒤 이를 통해 EC2 인스턴스를 만들었습니다.
@@ -78,4 +108,11 @@ aws ec2 create-image \
     --instance-id {인스턴스-ID} \
     --name "locust-ami" \
     --no-reboot
+```
+
+### AMI를 사용하여 EC2 생성
+```
+resource "aws_instance" "locust_master" {
+  ami = "ami-046fdc13144b0da31"  # 직접 만든 AMI
+  instance_type = "t3.small"
 ```
