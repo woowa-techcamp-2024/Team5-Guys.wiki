@@ -54,3 +54,5 @@ const responses = await Promise.all(
 ⚠️ 이 요청을 보내는 컴퓨터가 한번에 얼마나 많은 요청을 보낼 수 있는지도 고려해서 요청을 보낼것
 
 </aside>
+
+[Feat/#72 AWS Lamda 테스트 환경 만들기 #79](https://github.com/woowa-techcamp-2024/Team5-Guys/pull/79)
