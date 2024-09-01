@@ -94,6 +94,59 @@ class WebsiteUser(HttpUser):
 
 **@task** : 작업의 우선순위를 지정할 수 있습니다. 위의 예시에서는, about 메서드가 index 메서드보다 두 배 더 자주 실행되도록 설정됨
 
+이를 바탕으로 부하테스트에서 사용할 스크립트를 만들었습니다.
+
+```python
+import random
+import string
+from datetime import datetime, timedelta
+from locust import HttpUser, task
+
+class MyUser(HttpUser):
+
+    @task
+    def send_post_request(self):
+        # HTTP 헤더 설정
+        headers = {
+            "App-Key": "f1607246-611e-4532-a08b-6023be328739",
+            "Content-Type": "application/json"
+        }
+
+        # 로그 레벨 설정
+        log_levels = ["info", "error", "debug", "warn", "trace"]
+
+        # 랜덤 문자열 생성 함수
+        def random_string(length=10):
+            letters = string.ascii_letters + string.digits
+            return ''.join(random.choice(letters) for _ in range(length))
+
+        # 랜덤 타임스탬프 생성 함수
+        def random_timestamp():
+            start_time = datetime(2023, 1, 1)  # 임의의 시작 날짜
+            end_time = datetime.now()
+            random_time = start_time + (end_time - start_time) * random.random()
+            return random_time.isoformat()
+
+        # 전송할 데이터 설정 (100개의 로그 항목)
+        payload = []
+        for _ in range(100):
+            log_entry = {
+                "level": random.choice(log_levels),
+                "data": random_string(100),  # 100자리 랜덤 문자열
+                "timestamp": random_timestamp()
+            }
+            payload.append(log_entry)
+
+        # POST 요청 보내기
+        with self.client.post("/logs", json=payload, headers=headers, catch_response=True) as response:
+            if response.status_code == 201:
+                response.success()
+            else:
+                response.failure(f"Failed with status code {response.status_code}")
+
+
+```
+로그를 작성하는 API 포맷에 맞게 요청을 보내는 Python코드를 작성했으며, 로그레벨은 임의로 랜덤하게 고르도록 만들었습니다. 
 
 
 ---
