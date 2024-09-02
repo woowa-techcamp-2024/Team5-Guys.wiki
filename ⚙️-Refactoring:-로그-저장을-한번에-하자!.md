@@ -59,4 +59,69 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 리더 스레드는 queue를 참조하여 bulk size 이상인 경우 Log를 가져와서, followerExecutor(Worker ThreadPool)에 넘겨 저장을 위임하는 구조입니다.
 
 
+## 부하 테스트
+이 시기(MVP1)에는 람다로 동시에 어느정도의 순간 부하를 견딜 수 있는 지를 중점적으로 테스트했습니다.
 
+## 기존 구현 + 람다 100개 * 개당 100회 요청
+### 환경 설정
+
+- lambda 테스트 (인스턴스: 100, 반복횟수: 100)
+- HikariCP 10개 고정
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/3b01ded1-6ab4-42bf-ba8b-bdc20cb935e2">
+
+### 결과
+- Connection Pool TimeOut
+![image](https://github.com/user-attachments/assets/92856a3a-4d11-4fbe-8606-a57da69399ec)
+![image](https://github.com/user-attachments/assets/af2179f5-ab6d-4696-a67a-bf9cb0662b83)
+
+
+## Bulk Insert 적용 + 람다 100개 * 개당 100회 요청
+### 환경 설정
+- DB Insert를 Bulk 처리로 개선함
+- lambda 테스트 (인스턴스: 100, 반복횟수: 100)
+- HikariCP 10개 고정
+
+### 결과
+![image](https://github.com/user-attachments/assets/a4175429-ffb5-458e-9814-d3942bbaab58)
+기존 DB Connection Pool이 부족하던 문제가 해결되어 모든 요청을 받아냄. 
+
+
+## Bulk Insert 적용 + 람다 200개 * 개당 100회 요청
+### 환경 설정
+
+- DB Insert를 Bulk 처리
+- lambda 테스트 (인스턴스: 200, 반복횟수: 100)
+- HikariCP 10개 고정
+
+### 결과
+![image](https://github.com/user-attachments/assets/880c11ab-5111-4509-9110-59cdd32376e3)
+- 동시 요청 수가 많아져서 TPS가 소폭 상승했고, 평균 averageTime이 증가함
+- 20000개의 요청을 전부 받아냄
+
+## Bulk Insert 적용 + 람다 300개 * 개당 100회 요청
+### 환경 설정
+
+- DB Insert를 Bulk 처리
+- lambda 테스트 (인스턴스: 300, 반복횟수: 100)
+- HikariCP 10개 고정
+
+### 결과
+![image](https://github.com/user-attachments/assets/3d4a2e21-7833-4404-9e93-17fe328a3e9b)
+![image](https://github.com/user-attachments/assets/ce580c22-a923-457e-828a-90487df161ab)
+- 동시 요청 수가 많아져서 TPS가 소폭 상승했고, 평균 averageTime은 계속해서 증가함
+- 30000개의 요청을 전부 받아냄
+
+## Bulk Insert 적용 + 람다 400개 * 개당 100회 요청
+### 환경 설정
+
+- DB Insert를 Bulk 처리
+- lambda 테스트 (인스턴스: 400, 반복횟수: 100)
+- HikariCP 10개 고정
+
+
+### 결과
+![image](https://github.com/user-attachments/assets/f649b09c-d010-4aed-8b52-76af98b0de98)
+![image](https://github.com/user-attachments/assets/a74057c8-2ba1-4272-ad45-79628df6f503)
+
+- 동시 요청 수가 많아졌지만 TPS는 오히려 감소했고, 평균 averageTime이 대폭 증가함
+- 40000개의 요청이 손실되지는 않음
