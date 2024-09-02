@@ -59,7 +59,12 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 리더 스레드는 queue를 참조하여 bulk size 이상인 경우 Log를 가져와서, followerExecutor(Worker ThreadPool)에 넘겨 저장을 위임하는 구조입니다.
 
 
+
 ## 부하 테스트
+### 테스트 전문
+https://github.com/woowa-techcamp-2024/Team5-Guys/wiki/%F0%9F%A7%AA-MVP2%3A-%EC%84%9C%EB%B2%84-%EC%B5%9C%EB%8C%80-%EB%B6%80%ED%95%98-%EC%B0%BE%EA%B8%B0
+
+### 테스트 간단 요약
 이 시기(MVP1)에는 람다로 동시에 어느정도의 순간 부하를 견딜 수 있는 지를 중점적으로 테스트했습니다.
 
 ## 기존 구현 + 람다 100개 * 개당 100회 요청
