@@ -37,3 +37,8 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 **구조**
 <img width="1380" alt="image" src="https://github.com/user-attachments/assets/b5194f77-97a2-4593-bd30-11c3690d56bd">
+
+이처럼 설계하면 LinkedBlockingQueue내에서 queue가 비어있으면 await하기 때문에 busy waiting할 일이 없고, 의미없는 스레드간의 경쟁도 사라지기 때문에 이 방법으로 선택했습니다.
+
+---
+## 구현
