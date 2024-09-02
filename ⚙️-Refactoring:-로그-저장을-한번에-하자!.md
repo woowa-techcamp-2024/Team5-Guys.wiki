@@ -52,8 +52,12 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/ffaa6cdd-73c2-407d-a388-a17a4072bd19">
 
 
-### Leader Thread 작업 정의
-<img width="1098" alt="image" src="https://github.com/user-attachments/assets/965d921e-eb6e-49ca-9cf8-2bcc5379b1b3">
+### Leader Thread 작업 정의 
+![image](https://github.com/user-attachments/assets/d9fc563c-07a8-4e9e-af32-1baf680240dc)
+위 부분은 가장 최근 PR에서 bulk Size만큼 wait하는 코드로 변경됨에 따라 deprecated되었으나, 예시를 위해 남겨두었습니다.
+리더 스레드는 queue를 참조하여 bulk size 이상인 경우 Log를 가져와서, followerExecutor(Worker ThreadPool)에 넘겨 저장을 위임하는 구조입니다.
 
-리더 스레드
+기존 잘못된 구현
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/965d921e-eb6e-49ca-9cf8-2bcc5379b1b3">
+
 
