@@ -22,4 +22,12 @@ Queue에서 임의의 Bulk Size만큼 모이면 꺼내서 DB에 저장 요청을
 
 
 
+
+
+
+
+
+
+### 2. Queue를 참조하는 스레드는 1개로만 유지하고, Worker ThreadPool에게 저장 요청을 위임하는 구조
+
 <img width="1380" alt="image" src="https://github.com/user-attachments/assets/b5194f77-97a2-4593-bd30-11c3690d56bd">
