@@ -67,13 +67,13 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 - lambda 테스트 (인스턴스: 100, 반복횟수: 100)
 - HikariCP 10개 고정
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/3b01ded1-6ab4-42bf-ba8b-bdc20cb935e2">
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/3b01ded1-6ab4-42bf-ba8b-bdc20cb935e2">
 
 ### 결과
 - Connection Pool TimeOut
 
-<img src="https://github.com/user-attachments/assets/92856a3a-4d11-4fbe-8606-a57da69399ec" width="800"/>
-<img src="https://github.com/user-attachments/assets/af2179f5-ab6d-4696-a67a-bf9cb0662b83" width="800"/>
+<img src="https://github.com/user-attachments/assets/92856a3a-4d11-4fbe-8606-a57da69399ec" width="500"/>
+<img src="https://github.com/user-attachments/assets/af2179f5-ab6d-4696-a67a-bf9cb0662b83" width="500"/>
 
 ---
 
@@ -86,7 +86,7 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 ### 결과
 
-<img src="https://github.com/user-attachments/assets/a4175429-ffb5-458e-9814-d3942bbaab58" width="800"/>
+<img src="https://github.com/user-attachments/assets/a4175429-ffb5-458e-9814-d3942bbaab58" width="500"/>
 
 기존 DB Connection Pool이 부족하던 문제가 해결되어 모든 요청을 받아냄. 
 
@@ -101,7 +101,7 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 ### 결과
 
-<img src="https://github.com/user-attachments/assets/880c11ab-5111-4509-9110-59cdd32376e3" width="800"/>
+<img src="https://github.com/user-attachments/assets/880c11ab-5111-4509-9110-59cdd32376e3" width="500"/>
 
 - 동시 요청 수가 많아져서 TPS가 소폭 상승했고, 평균 averageTime이 증가함
 - 20000개의 요청을 전부 받아냄
@@ -117,8 +117,8 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 ### 결과
 
-<img src="https://github.com/user-attachments/assets/3d4a2e21-7833-4404-9e93-17fe328a3e9b" width="800"/>
-<img src="https://github.com/user-attachments/assets/ce580c22-a923-457e-828a-90487df161ab" width="800"/>
+<img src="https://github.com/user-attachments/assets/3d4a2e21-7833-4404-9e93-17fe328a3e9b" width="500"/>
+<img src="https://github.com/user-attachments/assets/ce580c22-a923-457e-828a-90487df161ab" width="500"/>
 
 - 동시 요청 수가 많아져서 TPS가 소폭 상승했고, 평균 averageTime은 계속해서 증가함
 - 30000개의 요청을 전부 받아냄
@@ -134,8 +134,8 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 
 ### 결과
 
-<img src="https://github.com/user-attachments/assets/f649b09c-d010-4aed-8b52-76af98b0de98" width="800"/>
-<img src="https://github.com/user-attachments/assets/a74057c8-2ba1-4272-ad45-79628df6f503" width="800"/>
+<img src="https://github.com/user-attachments/assets/f649b09c-d010-4aed-8b52-76af98b0de98" width="500"/>
+<img src="https://github.com/user-attachments/assets/a74057c8-2ba1-4272-ad45-79628df6f503" width="500"/>
 
 - 동시 요청 수가 많아졌지만 TPS는 오히려 감소했고, 평균 averageTime이 대폭 증가함
 - 40000개의 요청이 손실되지는 않음
