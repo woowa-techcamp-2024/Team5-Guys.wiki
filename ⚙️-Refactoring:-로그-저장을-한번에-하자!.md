@@ -45,14 +45,15 @@ Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후,
 ## 구현
 
 ### Controller에서 Queue에 저장하기
-![image](https://github.com/user-attachments/assets/fbfec41e-8d4c-43e1-ac34-a1d28ae9d259)
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/a3a48d26-2ab2-4a77-b07e-f8b6120b5c53">
 
 
 ### Worker Thread 정의
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/ffaa6cdd-73c2-407d-a388-a17a4072bd19">
 
 
 ### Leader Thread 작업 정의
+<img width="1098" alt="image" src="https://github.com/user-attachments/assets/965d921e-eb6e-49ca-9cf8-2bcc5379b1b3">
 
-
-
+리더 스레드
 
