@@ -1,5 +1,6 @@
 ### 수많은 로그 저장 요청으로, 어플리케이션 내의 커넥션 풀이 부족하기 시작했습니다.
-![image](https://github.com/user-attachments/assets/3d7222f5-be2c-4776-b329-a3d6b8ee565b)
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/3d7222f5-be2c-4776-b329-a3d6b8ee565b">
 
 
 이를 해결하기 위해, 단순히 커넥션 풀을 증가하는 방법도 가능하겠지만, 근본적인 해결책이 되기에는 어려움이 있을 것이고, 
