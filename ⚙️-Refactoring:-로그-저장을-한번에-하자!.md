@@ -16,18 +16,24 @@ Queue에서 임의의 Bulk Size만큼 모이면 꺼내서 DB에 저장 요청을
 구상도
 <img width="1106" alt="image" src="https://github.com/user-attachments/assets/14acf8ba-339a-4aaa-ac2d-bb1f7aa314e6">
 
+
+큐는 LinkedBlockingQueue를 이용하여 큐가 비어있을 때에도 busy waiting하지 않고, thread가 wait할 수 있도록 구상했습니다.
+
 이 때, Queue에서 Bulk Size만큼 꺼내 DB에 저장요청을 하는 부분에 대한 설계가 필요했습니다.
 
 ### 1. Worker ThreadPool에서 Queue를 참조하여 Bulk만큼 꺼내가도록 반복하는 구조
+Worker Thread들이 Queue를 참조하며 BulkSize만큼 DB에 저장요청을 보내도록 구상했습니다.
 
+구조
+<img width="1239" alt="image" src="https://github.com/user-attachments/assets/c10f7f15-486a-4fe6-acd6-ddb4d90cdc0c">
 
-
-
-
-
-
-
+하지만 이 구조는 여러 Worker Thread가 Queue에 대해 경쟁하게 되는 것으로 인해 부하가 생길 것으로 판단했습니다.
 
 ### 2. Queue를 참조하는 스레드는 1개로만 유지하고, Worker ThreadPool에게 저장 요청을 위임하는 구조
 
+WAS 과제를 하는 도중, main 스레드에서 accept이후 만들어진 Socket을 ThreadPool을 통해 수행하는 방법에서 아이디어를 얻어
+
+Queue를 확인하는 작업은 별도의 Single Thread에서만 하게 한 후, 실제 저장 작업은 Worker ThreadPool을 통해 수행하고자 했습니다.
+
+구조
 <img width="1380" alt="image" src="https://github.com/user-attachments/assets/b5194f77-97a2-4593-bd30-11c3690d56bd">
