@@ -32,7 +32,7 @@
 - [[ 💡 How To? Terraform + Locust로 부하 테스트 진행하기 ]]
 - [[ ⚙️ Refactoring: 로그 저장을 한번에 하자! ]]
 - [[ 🚨 완벽하지 않은 샌드박스 테스트가 불러온 폭풍 ]]
-
+- [[ 💡 How To? 디버깅용 경쟁이 발생하지 않는 Long 카운터 만들기! ]]
 </details>
 
 <details>
