@@ -175,3 +175,11 @@ export default LogBat;
 - 모듈 시스템을 통한 임포트도 지원합니다.
 
 이러한 구현을 통해 LogBat JavaScript SDK는 효율적이고 사용하기 쉬운 로깅 솔루션을 제공합니다. JavaScript의 동적 특성을 활용하여 기존 콘솔 기능을 확장하면서도, 비동기 처리와 배치 전송을 통해 성능 영향을 최소화했습니다.
+
+---
+
+### 관련 PR
+
+- https://github.com/woowa-techcamp-2024/Team5-Guys/pull/35
+
+- https://github.com/woowa-techcamp-2024/Team5-Guys/pull/105
