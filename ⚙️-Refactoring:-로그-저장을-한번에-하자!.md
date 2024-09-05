@@ -1,3 +1,6 @@
+> [!NOTE]  
+> 해당 개선은, Server측의 버퍼링만 적용된 상황으로 Client는 매 요청당 1개의 로그만 보내는 상황이기에 이후의 RPS보다는 현저하게 높게 나온 경향이 있습니다. 
+
 ### 수많은 로그 저장 요청으로, 어플리케이션 내의 커넥션 풀이 부족하기 시작했습니다.
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3d7222f5-be2c-4776-b329-a3d6b8ee565b">
